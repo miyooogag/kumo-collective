@@ -63,7 +63,7 @@ export const SEED: KumoData = {
     { ...P("apple-music-indplan-1-bulan", "Apple Music", "Streaming", "Indplan 1 bulan", 7000, "🎵", "#ffd6e8"), iconImage: "/assets/app/applemusic.jpg" },
     { ...P("apple-music-famhead-1-bulan", "Apple Music", "Streaming", "Famhead 1 bulan", 9000, "🎵", "#ffd6e8"), iconImage: "/assets/app/applemusic.jpg" },
     { ...P("apple-music-famplan-2-bulan-renew", "Apple Music", "Streaming", "Famplan 2 bulan (renew)", 11000, "🎵", "#ffd6e8"), iconImage: "/assets/app/applemusic.jpg" },
-    { ...P("duolingo-super-sharing-1-bulan", "Duolingo Super", "Productivity", "Sharing 1 bulan", 5000, "🦉", "#ffd6e8"), iconImage: "/assets/app/duolingo.jpg" },
+    { ...P("duolingo-super-sharing-1-bulan", "Duolingo Super", "Productivity", "Sharing 1 bulan", 6000, "🦉", "#ffd6e8"), iconImage: "/assets/app/duolingo.jpg" },
     { ...P("duolingo-super-head-1-bulan", "Duolingo Super", "Productivity", "Head 1 bulan", 10000, "🦉", "#ffd6e8"), iconImage: "/assets/app/duolingo.jpg" },
     { ...P("prime-video-sharing-3-hari", "Prime Video", "Streaming", "Sharing 3 hari", 3500, "▶️", "#ffd6e8"), iconImage: "/assets/app/prime.jpg" },
     { ...P("prime-video-sharing-7-hari", "Prime Video", "Streaming", "Sharing 7 hari", 4500, "▶️", "#ffd6e8"), iconImage: "/assets/app/prime.jpg" },
