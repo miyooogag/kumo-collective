@@ -127,7 +127,7 @@ export const SEED: KumoData = {
     { id: "fb", iconImage: "/assets/app/facebook.jpg", name: "Facebook", icon: "👍", color: "#1877f2", type: "link", url: "", active: true, order: 6 },
     { id: "browser", iconImage: "/assets/app/browser.jpg", name: "Browser", icon: "🌐", color: "#90e0ef", type: "browser", active: true, order: 7 },
     { id: "gallery", iconImage: "/assets/app/gallery.jpg", name: "Gallery", icon: "🖼️", color: "#ffc8dd", type: "gallery", active: true, order: 8 },
-    { id: "reseller", name: "Join Reseller", icon: "👑", color: "#ffe5ec", type: "reseller", active: true, order: 3 },
+    { id: "reseller", name: "Join Reseller", icon: "👑", iconImage: "/assets/icon/icon-reseller.webp", color: "#ffe5ec", type: "reseller", active: true, order: 3 },
     { id: "settings", name: "Settings", icon: "⚙️", color: "#ced4da", type: "settings", active: true, order: 9 },
   ],
   robux: [
