@@ -78,7 +78,7 @@ export default function Home() {
 
   return (
     <main className="checker min-h-screen p-2 sm:p-4">
-      <div className="relative mx-auto max-w-7xl rounded-[2rem] border-4 border-[#cdb4f6] bg-[#efe6ff]/90 p-3 shadow-[0_18px_50px_rgba(140,90,200,.35)] sm:p-5">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border-4 border-[#ffb3c6] p-3 shadow-[0_18px_50px_rgba(200,90,140,.35)] sm:p-5" style={{ backgroundImage: "linear-gradient(rgba(255,244,250,.78), rgba(255,244,250,.78)), url(/assets/mentahan/background-kue-stroberi.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
         <span className="pointer-events-none absolute -top-3 left-6 text-3xl anim-floaty">🌙</span>
         <span className="pointer-events-none absolute -top-2 right-10 text-2xl anim-sparkle">⭐</span>
         <span className="pointer-events-none absolute bottom-4 left-3 text-2xl">💎</span>
