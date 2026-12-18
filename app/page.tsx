@@ -348,7 +348,14 @@ function AppScreen(props: any) {
   if (app.type === "game") {
     const isFF = app.id === "freefire"; const isZepeto = app.id === "zepeto";
     const packs: [string, number | null][] = isZepeto ? [
-      ["1 ZEM", null], ["5 ZEM", null], ["10 ZEM", null], ["20 ZEM", null], ["50 ZEM", null], ["100 ZEM", null],
+      ["7 Zems", 8900],
+      ["14 Zems", 10900],
+      ["28 Zems", 23900],
+      ["29 Zems", 32900],
+      ["58 Zems", 41900],
+      ["60 Zems", 54900],
+      ["125 Zems", 99900],
+      ["128 Zems", 91900],
     ] : isFF ? [
       ["5 Diamonds", 1500], ["12 Diamonds", 2500], ["25 Diamonds", 4500], ["50 Diamonds", 6500],
       ["53 Diamonds", 7500], ["64 Diamonds", 9500], ["70 Diamonds", 9500], ["100 Diamonds", 12900],
