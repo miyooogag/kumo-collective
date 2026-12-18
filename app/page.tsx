@@ -26,7 +26,13 @@ export default function Home() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setData({ ...SEED, ...JSON.parse(raw) });
+      if (raw) {
+        const saved = JSON.parse(raw);
+        // Data lama menyimpan waAdmin kosong, yang membuat tombol order
+        // jatuh ke link grup tanpa format chat. Isi nomor owner default.
+        if (!saved?.settings?.waAdmin) saved.settings = { ...SEED.settings, ...saved.settings, waAdmin: SEED.settings.waAdmin };
+        setData({ ...SEED, ...saved });
+      }
     } catch {}
     if (new URLSearchParams(location.search).get("owner") === "1") setOwner(true);
     setLoaded(true);
@@ -248,11 +254,21 @@ function Phone(props: any) {
             </div>
           )}
           {phone === "loading" && currentApp && (
-            <div className="relative flex h-full flex-col items-center justify-center bg-white/92 bg-white/90 p-5 text-center">
-              <img src={currentApp.iconImage} alt={currentApp.name} className="w-full rounded-3xl shadow anim-fadeup" />
-              <span className="anim-coin mt-4 text-4xl">{currentApp.type === "robux" ? "🪙" : "📶"}</span>
-              <div className="mt-2 h-3 w-48 overflow-hidden rounded-full bg-[#e0e7ff]"><div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-orange-400" style={{ animation: "loadbar 1.4s ease forwards" }} /></div>
-              <p className="mt-2 font-extrabold text-[#7b2d8b]">Memuat {currentApp.name}…</p>
+            <div className="relative flex h-full flex-col items-center justify-center overflow-hidden text-center"
+              style={{ background: currentApp.type === "robux" ? "linear-gradient(180deg,#bde7ff 0%,#eaf7ff 45%,#fff3df 100%)" : "linear-gradient(180deg,#fff7c2 0%,#fffbe8 55%,#ffeef6 100%)" }}>
+              <span className="absolute left-6 top-16 anim-sparkle text-2xl">✨</span>
+              <span className="absolute right-7 top-28 anim-sparkle text-xl" style={{ animationDelay: ".4s" }}>⭐</span>
+              <span className="absolute bottom-36 left-8 anim-sparkle text-lg" style={{ animationDelay: ".8s" }}>💗</span>
+              <div className="anim-fadeup w-[88%] rounded-[2rem] border-4 border-white bg-white/70 p-2 shadow-[0_18px_40px_rgba(120,70,160,.25)] backdrop-blur">
+                <img src={currentApp.type === "robux" ? "/assets/banner/logo-kumo-collection-robux.webp" : currentApp.type === "pulsa" ? "/assets/banner/logo-kumo-pulsa-kuota.webp" : currentApp.iconImage}
+                  alt={currentApp.name} className="w-full rounded-[1.6rem] object-cover shadow" />
+              </div>
+              <span className="anim-coin mt-5 text-4xl drop-shadow">{currentApp.type === "robux" ? "🪙" : "📶"}</span>
+              <div className="mt-3 h-3.5 w-52 overflow-hidden rounded-full border-2 border-white bg-white/70 shadow-inner">
+                <div className="h-full rounded-full" style={{ animation: "loadbar 1.4s ease forwards", background: currentApp.type === "robux" ? "linear-gradient(90deg,#38bdf8,#fb923c)" : "linear-gradient(90deg,#fbbf24,#f472b6,#60a5fa)" }} />
+              </div>
+              <p className="mt-3 rounded-full bg-white/85 px-4 py-1 font-extrabold text-[#7b2d8b] shadow">Memuat {currentApp.name}…</p>
+              <p className="mt-1 text-xs font-bold text-[#9d6bc2]">Kumo Collective ☁️</p>
             </div>
           )}
           {phone === "app" && currentApp && (
