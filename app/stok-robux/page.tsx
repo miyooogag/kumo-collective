@@ -19,7 +19,7 @@ const ml: [string, number, number][] = [
 ];
 const zem: [string, number, number][] = [
   ["7 Zems",7410,8900],["14 Zems",9700,10900],["28 Zems",21200,23900],["29 Zems",29700,32900],
-  ["58 Zems",37900,41900],["60 Zems",50100,54900],["125 Zems",94300,99900],["128 Zems",85200,91900],
+  ["58 Zems",37900,41900],
 ];
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
 export default function StokRobux() {
@@ -73,7 +73,7 @@ export default function StokRobux() {
           </table>
         </div>
         <h2 style={{ fontSize: 22, fontWeight: 900, marginTop: 28 }}>💗 Stok Zem Zepeto — Itemku</h2>
-        <p style={{ fontWeight: 700, color: "#7b2d8b" }}>Cari Zem Zepeto di Itemku. Yang di atas Rp100 ribu nggak dimasukin.</p>
+        <p style={{ fontWeight: 700, color: "#7b2d8b" }}>Cari Zem Zepeto di Itemku. Yang di atas Rp50 ribu nggak dimasukin.</p>
         <div style={{ background: "#fff", borderRadius: 24, padding: 14, marginTop: 12, boxShadow: "0 8px 24px rgba(120,70,160,.12)" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontWeight: 700 }}>
             <thead><tr style={{ color: "#c9184a", textAlign: "left" }}><th style={{ padding: 8 }}>Paket</th><th>Modal</th><th>Harga Jual</th><th>Untung</th></tr></thead>
