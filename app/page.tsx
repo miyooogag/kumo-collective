@@ -143,7 +143,7 @@ export default function Home() {
           <section className="order-1 flex justify-center lg:order-2 lg:sticky lg:top-4 lg:self-start">
             <Phone data={data} phone={phone} setPhone={setPhone} powerOn={powerOn} currentApp={currentApp} openApp={openApp}
               cart={cart} addCart={addCart} setDetail={setDetail} setCheckout={setCheckout} storeTab={storeTab} setStoreTab={setStoreTab}
-              toggleFav={toggleFav} setData={setData} setToast={setToast} />
+              toggleFav={toggleFav} setData={setData} setToast={setToast} detail={detail} setDetail={setDetail} checkout={checkout} setCheckout={setCheckout} setCart={setCart} cartTotal={cartTotal} />
           </section>
         </div>
         <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡ • <button className="underline" onClick={() => setOwner(true)}>Panel Owner</button></footer>
@@ -175,8 +175,6 @@ export default function Home() {
           </div>
         </div>
       )}
-      {detail && <DetailModal data={data} p={detail} close={() => setDetail(null)} addCart={addCart} fav={data.favorites.includes(detail.id)} toggleFav={toggleFav} />}
-      {checkout && <CheckoutModal data={data} setData={setData} cart={cart} setCart={setCart} total={cartTotal} close={() => setCheckout(false)} setToast={setToast} />}
       {owner && <OwnerPanel data={data} setData={setData} close={() => setOwner(false)} setToast={setToast} />}
       {toast && <div className="fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-[#590d22] px-5 py-2 font-extrabold text-white shadow-xl anim-fadeup">{toast}</div>}
     </main>
@@ -291,7 +289,9 @@ function Phone(props: any) {
               </div>
             </div>
           )}
-          <div className="pointer-events-none absolute left-1/2 top-1.5 h-5 w-24 -translate-x-1/2 rounded-full bg-black/85" />
+          {props.detail && <DetailModal data={data} p={props.detail} close={() => props.setDetail(null)} addCart={props.addCart} fav={data.favorites.includes(props.detail.id)} toggleFav={props.toggleFav} />}
+          {props.checkout && <CheckoutModal data={data} setData={props.setData} cart={props.cart} setCart={props.setCart} total={props.cartTotal} close={() => props.setCheckout(false)} setToast={props.setToast} />}
+          <div className="pointer-events-none absolute left-1/2 top-1.5 z-[75] h-5 w-24 -translate-x-1/2 rounded-full bg-black/85" />
         </div>
       </div>
       <div className="mt-3 flex justify-center">
@@ -497,13 +497,12 @@ function MiniList({ list, addCart, setDetail }: any) {
 }
 
 function Modal({ children, close, title }: any) {
-  return <div className="fixed inset-0 z-[70] flex items-end justify-center bg-[#3b2350]/60 p-2 sm:items-center" onClick={close}>
-    <div className="anim-fadeup max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[1.8rem] border-4 border-white bg-[#fff8fc] p-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-lg font-extrabold text-[#7b2d8b]">{title}</h3>
-        <button onClick={close} aria-label="Tutup" className="rounded-full bg-[#ffe5ec] px-3 py-1 font-extrabold text-[#c9184a]">✕</button>
-      </div>{children}
+  return <div className="anim-slidein absolute inset-0 z-[70] flex flex-col bg-[#fff8fc]">
+    <div className="flex items-center gap-2 border-b-2 border-[#ffd6e8] bg-white/90 px-3 py-2.5 pt-8">
+      <button onClick={close} className="rounded-full bg-[#ffe5ec] px-3 py-1 font-extrabold text-[#c9184a]">‹ Kembali</button>
+      <h3 className="truncate font-extrabold text-[#7b2d8b]">{title}</h3>
     </div>
+    <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
   </div>;
 }
 function DetailModal({ data, p, close, addCart, fav, toggleFav }: any) {
