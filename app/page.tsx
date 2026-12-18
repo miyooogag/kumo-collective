@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KumoData, Pack, PhoneApp, Product, SEED, rp } from "@/lib/store";
 
-const KEY = "kumo-collective-v16";
+const KEY = "kumo-collective-v17";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -346,8 +346,10 @@ function AppScreen(props: any) {
   const op = opManual || operator;
 
   if (app.type === "game") {
-    const isFF = app.id === "freefire";
-    const packs: [string, number | null][] = isFF ? [
+    const isFF = app.id === "freefire"; const isZepeto = app.id === "zepeto";
+    const packs: [string, number | null][] = isZepeto ? [
+      ["1 ZEM", null], ["5 ZEM", null], ["10 ZEM", null], ["20 ZEM", null], ["50 ZEM", null], ["100 ZEM", null],
+    ] : isFF ? [
       ["5 Diamonds", 1500], ["12 Diamonds", 2500], ["25 Diamonds", 4500], ["50 Diamonds", 6500],
       ["53 Diamonds", 7500], ["64 Diamonds", 9500], ["70 Diamonds", 9500], ["100 Diamonds", 12900],
       ["127 Diamonds", 17900], ["140 Diamonds", 18900], ["210 Diamonds", 27900], ["323 Diamonds", 43900],
@@ -380,9 +382,9 @@ function AppScreen(props: any) {
       <div className="flex items-center gap-3 rounded-[1.8rem] bg-white p-3 shadow-sm">
         <img src={app.iconImage} alt={app.name} className="h-16 w-16 rounded-[28%] border-2 border-white object-cover shadow" />
         <div><h4 className="text-lg font-extrabold leading-tight text-[#590d22]">Top Up {app.name}</h4>
-        <p className="text-xs font-bold text-gray-500">Diamond masuk ke ID kamu ♡</p></div>
+        <p className="text-xs font-bold text-gray-500">{isZepeto ? "ZEM masuk ke akun kamu ♡" : "Diamond masuk ke ID kamu ♡"}</p></div>
       </div>
-      <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder={isFF ? "ID Free Fire kamu" : "ID + Server ML kamu (cth: 12345678 (1234))"}
+      <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder={isZepeto ? "Username / ID Zepeto kamu" : isFF ? "ID Free Fire kamu" : "ID + Server ML kamu (cth: 12345678 (1234))"}
         className="mt-3 w-full rounded-full border-2 border-[#ffd6e8] bg-white px-4 py-2.5 font-bold" />
       <div className="mt-3 grid grid-cols-2 gap-2">
         {packs.map(([label, price]) => (

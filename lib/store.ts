@@ -130,6 +130,7 @@ export const SEED: KumoData = {
     { id: "reseller", name: "Join Reseller", icon: "👑", iconImage: "/assets/icon/icon-reseller.png", color: "#ffe5ec", type: "reseller", active: true, order: 3 },
     { id: "freefire", name: "Free Fire", icon: "🔥", iconImage: "/assets/app/freefire.jpg", color: "#ffe3b3", type: "game", active: true, order: 4 },
     { id: "mlbb", name: "Mobile Legends", icon: "⚔️", iconImage: "/assets/app/mlbb.jpg", color: "#dbeafe", type: "game", active: true, order: 5 },
+    { id: "zepeto", name: "Zepeto", icon: "🪙", iconImage: "/assets/app/zepeto.jpg", color: "#ffe5ec", type: "game", active: true, order: 6 },
     { id: "settings", name: "Settings", icon: "⚙️", color: "#ced4da", type: "settings", active: true, order: 9 },
   ],
   robux: [
