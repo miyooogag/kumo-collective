@@ -143,7 +143,7 @@ export default function Home() {
           <section className="order-1 flex justify-center lg:order-2 lg:sticky lg:top-4 lg:self-start">
             <Phone data={data} phone={phone} setPhone={setPhone} powerOn={powerOn} currentApp={currentApp} openApp={openApp}
               cart={cart} addCart={addCart} setDetail={setDetail} setCheckout={setCheckout} storeTab={storeTab} setStoreTab={setStoreTab}
-              toggleFav={toggleFav} setData={setData} setToast={setToast} detail={detail} setDetail={setDetail} checkout={checkout} setCheckout={setCheckout} setCart={setCart} cartTotal={cartTotal} />
+              toggleFav={toggleFav} setData={setData} setToast={setToast} detail={detail} checkout={checkout} setCart={setCart} cartTotal={cartTotal} />
           </section>
         </div>
         <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡ • <button className="underline" onClick={() => setOwner(true)}>Panel Owner</button></footer>
