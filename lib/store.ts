@@ -38,7 +38,7 @@ export const SEED: KumoData = {
     { ...P("capcut-pro-privat-7d", "Capcut pro", "Editing APK", "privat 7d", 10000, "✂️", "#ffd6e8"), iconImage: "/assets/app/capcut.jpg" },
     { ...P("capcut-pro-sharing-1b", "Capcut pro", "Editing APK", "sharing 1b", 18000, "✂️", "#ffd6e8"), iconImage: "/assets/app/capcut.jpg" },
     { ...P("capcut-pro-private-1b", "Capcut pro", "Editing APK", "private 1b", 27000, "✂️", "#ffd6e8"), iconImage: "/assets/app/capcut.jpg" },
-    { ...P("alightmation-private-1y-acc-s", "alightmation", "Editing APK", "private 1y acc s", 300, "🎬", "#ffd6e8"), iconImage: "/assets/app/alight.jpg" },
+    { ...P("alightmation-private-1y-acc-s", "alightmation", "Editing APK", "private 1y acc s", 500, "🎬", "#ffd6e8"), iconImage: "/assets/app/alight.jpg" },
     { ...P("alightmation-private-1y-acc-b", "alightmation", "Editing APK", "private 1y acc b", 600, "🎬", "#ffd6e8"), iconImage: "/assets/app/alight.jpg" },
     { ...P("disney-10u-1d", "Disney+", "Streaming", "10u -1d", 1500, "🏰", "#ffd6e8"), iconImage: "/assets/app/disney.jpg" },
     { ...P("disney-6u-1d", "Disney+", "Streaming", "6u - 1d", 2500, "🏰", "#ffd6e8"), iconImage: "/assets/app/disney.jpg" },
