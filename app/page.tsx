@@ -329,10 +329,12 @@ function AppScreen(props: any) {
   const op = opManual || operator;
 
   if (app.type === "reseller") return <div className="p-4">
-    <div className="rounded-[1.8rem] bg-gradient-to-br from-[#ff8fab] to-[#cdb4f6] p-4 text-center text-white shadow">
-      <div className="text-5xl">👑</div>
-      <h4 className="mt-1 text-xl font-extrabold">Join Reseller Kumo</h4>
-      <p className="text-sm font-bold text-white/90">Jualan bareng, harga reseller, dibimbing sampai bisa ♡</p>
+    <div className="relative overflow-hidden rounded-[1.8rem] shadow">
+      <img src="/assets/banner/banner-kumo-collective.webp" alt="Kumo Collective" className="w-full object-cover" />
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#590d22]/80 to-transparent p-3 pt-8 text-center text-white">
+        <h4 className="text-xl font-extrabold drop-shadow">Join Reseller Kumo</h4>
+        <p className="text-sm font-bold text-white/95 drop-shadow">Jualan bareng, harga reseller, dibimbing sampai bisa ♡</p>
+      </div>
     </div>
     {[
       { nama: "Join Reseller", harga: 2000, ket: "Masuk grup reseller, bisa jualan pakai harga reseller." },
