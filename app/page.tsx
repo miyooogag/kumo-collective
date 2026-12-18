@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KumoData, Pack, PhoneApp, Product, SEED, rp } from "@/lib/store";
 
-const KEY = "kumo-collective-v18";
+const KEY = "kumo-collective-v19";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -348,39 +348,39 @@ function AppScreen(props: any) {
   if (app.type === "game") {
     const isFF = app.id === "freefire"; const isZepeto = app.id === "zepeto";
     const packs: [string, number | null][] = isZepeto ? [
-      ["7 Zems", 8500],
-      ["14 Zems", 11000],
+      ["7 Zems", 8000],
+      ["14 Zems", 10500],
       ["28 Zems", 22500],
       ["29 Zems", 31000],
       ["58 Zems", 39000],
     ] : isFF ? [
-      ["5 Diamonds", 3000], ["12 Diamonds", 5000], ["25 Diamonds", 5000], ["50 Diamonds", 7000],
-      ["53 Diamonds", 8000], ["64 Diamonds", 10000], ["70 Diamonds", 10000], ["100 Diamonds", 13000],
+      ["5 Diamonds", 2500], ["12 Diamonds", 4500], ["25 Diamonds", 4500], ["50 Diamonds", 6500],
+      ["53 Diamonds", 7500], ["64 Diamonds", 9500], ["70 Diamonds", 9500], ["100 Diamonds", 13000],
       ["127 Diamonds", 17500], ["140 Diamonds", 18000], ["210 Diamonds", 26500], ["323 Diamonds", 41000],
-      ["350 Diamonds", 43500], ["355 Diamonds", 44000], ["510 Diamonds", 63000], ["645 Diamonds", 79000],
-      ["655 Diamonds", 81000], ["720 Diamonds", 86500], ["1075 Diamonds", 129000], ["1080 Diamonds", 130000],
+      ["350 Diamonds", 43500], ["355 Diamonds", 44000], ["510 Diamonds", 64000], ["645 Diamonds", 80000],
+      ["655 Diamonds", 82000], ["720 Diamonds", 87500], ["1075 Diamonds", 130000], ["1080 Diamonds", 131000],
     ] : [
-      ["3 Diamonds", 3000],
+      ["3 Diamonds", 2500],
       ["5 Diamonds", 2500],
-      ["10 Diamonds", 4500],
+      ["10 Diamonds", 4000],
       ["12 Diamonds", 4900],
-      ["14 Diamonds", 6000],
-      ["18 Diamonds", 7500],
-      ["19 Diamonds", 7000],
-      ["28 Diamonds", 10000],
+      ["14 Diamonds", 5500],
+      ["18 Diamonds", 7000],
+      ["19 Diamonds", 6500],
+      ["28 Diamonds", 9500],
       ["36 Diamonds", 13000],
       ["44 Diamonds", 14000],
       ["59 Diamonds", 19000],
       ["74 Diamonds", 23500],
       ["85 Diamonds", 26000],
       ["170 Diamonds", 50000],
-      ["222 Diamonds", 67000],
-      ["568 Diamonds", 163000],
-      ["966 Diamonds", 279500],
-      ["2010 Diamonds", 546500],
+      ["222 Diamonds", 68000],
+      ["568 Diamonds", 164000],
+      ["966 Diamonds", 280500],
+      ["2010 Diamonds", 547500],
       ["Weekly Diamond Pass (WDP)", 32500],
       ["Weekly Elite Bundle", 18000],
-      ["Monthly Elite Bundle", 91000],
+      ["Monthly Elite Bundle", 92000],
     ];
     return <div className="p-4">
       <div className="flex items-center gap-3 rounded-[1.8rem] bg-white p-3 shadow-sm">
