@@ -175,7 +175,7 @@ export default function Home() {
         <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡ • <button className="underline" onClick={() => setOwner(true)}>Panel Owner</button></footer>
       </div>
 
-      {detail && <DetailModal p={detail} close={() => setDetail(null)} addCart={addCart} fav={data.favorites.includes(detail.id)} toggleFav={toggleFav} />}
+      {detail && <DetailModal data={data} p={detail} close={() => setDetail(null)} addCart={addCart} fav={data.favorites.includes(detail.id)} toggleFav={toggleFav} />}
       {checkout && <CheckoutModal data={data} setData={setData} cart={cart} setCart={setCart} total={cartTotal} close={() => setCheckout(false)} setToast={setToast} />}
       {owner && <OwnerPanel data={data} setData={setData} close={() => setOwner(false)} setToast={setToast} />}
       {toast && <div className="fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-[#590d22] px-5 py-2 font-extrabold text-white shadow-xl anim-fadeup">{toast}</div>}
@@ -431,7 +431,7 @@ function Modal({ children, close, title }: any) {
     </div>
   </div>;
 }
-function DetailModal({ p, close, addCart, fav, toggleFav }: any) {
+function DetailModal({ data, p, close, addCart, fav, toggleFav }: any) {
   return <Modal close={close} title="Detail Produk">
     <div className="flex items-center gap-3">
       <ProductIcon p={p} size={84} />
@@ -448,6 +448,8 @@ function DetailModal({ p, close, addCart, fav, toggleFav }: any) {
       <button onClick={() => toggleFav(p.id)} className="rounded-full bg-[#ffe5ec] px-4 py-2.5 font-extrabold text-[#c9184a]">{fav ? "💗 Favorit" : "🤍 Favorit"}</button>
       <button disabled={p.stock <= 0} onClick={() => { addCart(p); close(); }} className="flex-1 rounded-full bg-[#ff477e] py-2.5 font-extrabold text-white disabled:opacity-40">🛒 Masuk Keranjang</button>
     </div>
+    <a href={waLink(data, `Halo kak, mau order ya ♡\nProduk: ${p.name}\nVarian: ${p.variant}\nHarga: ${rp(p.price)}\nStok: ${p.stock > 0 ? "tersedia" : "habis"}`)} target="_blank"
+      className="mt-2 block rounded-full bg-[#25d366] py-3 text-center font-extrabold text-white shadow">💬 Order Langsung via WhatsApp</a>
   </Modal>;
 }
 function CheckoutModal({ data, setData, cart, setCart, total, close, setToast }: any) {
