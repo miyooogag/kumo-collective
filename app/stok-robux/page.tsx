@@ -5,17 +5,17 @@ const rows = [
   [2000, 255000], [5000, 628000],
 ];
 const ff = [
-  [5,2500],[12,4500],[25,4500],[50,6500],[53,7500],[64,9500],[70,9500],
+  [5,1500],[12,2500],[25,4500],[50,6500],[53,7500],[64,9500],[70,9600],
   [100,13000],[127,17500],[140,18000],[210,26500],[323,41000],[350,43500],
   [355,44000],[510,64000],[645,80000],[655,82000],[720,87500],[1075,130000],[1080,131000],
 ];
 const ml: [string, number][] = [
-  ["3 Diamonds",2500],["5 Diamonds",2500],["10 Diamonds",4000],["12 Diamonds",4900],
-  ["14 Diamonds",5500],["18 Diamonds",7000],["19 Diamonds",6500],["28 Diamonds",9500],
+  ["3 Diamonds",2500],["5 Diamonds",2600],["10 Diamonds",4000],["12 Diamonds",4900],
+  ["14 Diamonds",5500],["18 Diamonds",7000],["19 Diamonds",6900],["28 Diamonds",9500],
   ["36 Diamonds",13000],["44 Diamonds",14000],["59 Diamonds",19000],["74 Diamonds",23500],
   ["85 Diamonds",26000],["170 Diamonds",50000],["222 Diamonds",68000],["568 Diamonds",164000],
   ["966 Diamonds",280500],["2010 Diamonds",547500],["Weekly Diamond Pass (WDP)",32500],
-  ["Weekly Elite Bundle",18000],["Monthly Elite Bundle",92000],
+  ["Weekly Elite Bundle",18500],["Monthly Elite Bundle",92000],
 ];
 const zem: [string, number][] = [
   ["7 Zems",8000],["14 Zems",10500],["28 Zems",22500],["29 Zems",31000],
