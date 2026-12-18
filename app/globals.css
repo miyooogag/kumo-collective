@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+@tailwind base; @tailwind components; @tailwind utilities;
+* { box-sizing: border-box; }
+body { font-family: 'Baloo 2', system-ui, sans-serif; color: #4a2b5c; }
+.checker {
+  background-color: #ffeef7;
+  background-image:
+    linear-gradient(45deg, #ffd9ec 25%, transparent 25%, transparent 75%, #ffd9ec 75%),
+    linear-gradient(45deg, #ffd9ec 25%, #fff5fa 25%, #fff5fa 75%, #ffd9ec 75%);
+  background-size: 44px 44px; background-position: 0 0, 22px 22px;
+}
+.cake {
+  background-image: linear-gradient(rgba(255,244,250,.72), rgba(255,244,250,.72)), url('/assets/mentahan/background-kue-stroberi.jpg');
+  background-size: cover; background-position: center;
+}
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+@keyframes dropBounce { 0% { transform: translateY(-70px) scale(.8); opacity: 0; } 55% { transform: translateY(8px) scale(1.04); opacity: 1; } 75% { transform: translateY(-6px); } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes sparkle { 0%,100% { opacity: .15; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(40deg); } }
+@keyframes coinBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes loadbar { from { width: 4%; } to { width: 100%; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes neonPulse { 0%,100% { box-shadow: 0 0 0 3px rgba(255,143,171,.55), 0 0 18px rgba(255,143,171,.9); } 50% { box-shadow: 0 0 0 6px rgba(255,143,171,.25), 0 0 30px rgba(255,143,171,1); } }
+.anim-floaty { animation: floaty 2.6s ease-in-out infinite; }
+.anim-drop { animation: dropBounce .7s cubic-bezier(.34,1.56,.64,1) both; }
+.anim-sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+.anim-coin { animation: coinBounce .8s ease-in-out infinite; }
+.anim-fadeup { animation: fadeUp .35s ease both; }
+.power-neon { animation: neonPulse 1.4s ease-in-out infinite; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+input, select, textarea { outline: none; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
