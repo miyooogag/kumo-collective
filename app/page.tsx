@@ -37,6 +37,27 @@ export default function Home() {
     setLoaded(true);
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify(data)); }, [data, loaded]);
+  useEffect(() => {
+    let ctx: AudioContext | null = null;
+    const pop = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement).closest("button, a");
+      if (!el) return;
+      try {
+        ctx = ctx || new (window.AudioContext || (window as any).webkitAudioContext)();
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620, t);
+        osc.frequency.exponentialRampToValueAtTime(980, t + 0.09);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.15);
+      } catch {}
+    };
+    document.addEventListener("click", pop);
+    return () => document.removeEventListener("click", pop);
+  }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2600); return () => clearTimeout(t); }, [toast]);
 
   const products = data.products.filter((p) => p.active);
