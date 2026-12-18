@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CATEGORIES, KumoData, Pack, PhoneApp, Product, SEED, rp, uid } from "@/lib/store";
+import { KumoData, Pack, PhoneApp, Product, SEED, rp } from "@/lib/store";
 
 const KEY = "kumo-collective-v13";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
@@ -9,7 +9,6 @@ interface CartItem { productId: string; qty: number; }
 export default function Home() {
   const [data, setData] = useState<KumoData>(SEED);
   const [loaded, setLoaded] = useState(false);
-  const [owner, setOwner] = useState(false);
   const [arrivalIdx, setArrivalIdx] = useState(0);
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("Semua");
@@ -35,7 +34,6 @@ export default function Home() {
         setData({ ...SEED, ...saved });
       }
     } catch {}
-    if (new URLSearchParams(location.search).get("owner") === "1") setOwner(true);
     setLoaded(true);
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify(data)); }, [data, loaded]);
@@ -174,7 +172,6 @@ export default function Home() {
           </div>
         </div>
       )}
-      {owner && <OwnerPanel data={data} setData={setData} close={() => setOwner(false)} setToast={setToast} />}
       {toast && <div className="fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-[#590d22] px-5 py-2 font-extrabold text-white shadow-xl anim-fadeup">{toast}</div>}
     </main>
   );
@@ -400,7 +397,7 @@ function AppScreen(props: any) {
     <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username Roblox kamu" className="mt-3 w-full rounded-full border-2 border-[#ffd6e8] bg-white px-4 py-2.5 font-bold" />
     <a href={waLink(data, `Halo kak, mau order Robux ya ♡\nPaket: ${pack?.label || "-"}\nHarga: ${rp(pack?.price)}\nUsername Roblox: ${username || "-"}`)} target="_blank"
       className="mt-3 block rounded-full bg-[#25d366] py-3 text-center font-extrabold text-white shadow">Order Robux via WhatsApp</a>
-    <p className="mt-2 text-center text-xs font-bold text-gray-400">Harga bisa diatur owner di Panel Owner → Robux.</p>
+    <p className="mt-2 text-center text-xs font-bold text-gray-400">Tanya admin dulu ya buat stok & harga terbaru ♡</p>
   </div>;
   if (app.type === "pulsa") return <div className="p-4">
     <img src="/assets/banner/logo-kumo-pulsa-kuota.webp" alt="Kumo Collectv untuk pulsa dan kuota" className="mx-auto w-44 rounded-3xl shadow" />
@@ -421,7 +418,7 @@ function AppScreen(props: any) {
     </div>
     <a href={waLink(data, `Halo kak, mau order ${tabPP} ya ♡\nOperator: ${op || "-"}\nNomor: ${nomor || "-"}\nPaket: ${pack?.label || "-"}\nHarga: ${rp(pack?.price)}`)} target="_blank"
       className="mt-3 block rounded-full bg-[#25d366] py-3 text-center font-extrabold text-white shadow">Order via WhatsApp</a>
-    <p className="mt-2 text-center text-xs font-bold text-gray-400">Harga belum final, bisa diatur owner di Panel Owner.</p>
+    <p className="mt-2 text-center text-xs font-bold text-gray-400">Harga bisa berubah, tanya admin dulu ya ♡</p>
   </div>;
   // Kumo Store
   const favs = data.products.filter((p: Product) => data.favorites.includes(p.id));
@@ -587,269 +584,4 @@ function CheckoutModal({ data, setData, cart, setCart, total, close, setToast }:
     <p className="mt-2 rounded-2xl bg-[#fff3b0] p-3 text-sm font-bold">💸 Pembayaran DANA manual. Setelah pesanan dibuat, transfer totalnya lalu kirim bukti ke owner. PAID hanya setelah verifikasi owner.</p>
     <button onClick={submit} className="mt-3 w-full rounded-full bg-[#ff477e] py-3 font-extrabold text-white shadow">Buat Pesanan</button>
   </Modal>;
-}
-
-const inputCls = "w-full rounded-xl border-2 border-[#ffd6e8] bg-white px-3 py-2 font-bold text-sm";
-function Field({ label, children }: any) {
-  return <label className="block"><span className="mb-0.5 block text-xs font-extrabold text-[#9d6bc2]">{label}</span>{children}</label>;
-}
-function uploadImage(file: File, cb: (dataUrl: string) => void) {
-  const r = new FileReader(); r.onload = () => cb(String(r.result)); r.readAsDataURL(file);
-}
-function OwnerPanel({ data, setData, close, setToast }: any) {
-  const [tab, setTab] = useState("Produk");
-  const tabs = ["Produk", "Cek Status", "Aplikasi HP", "Robux", "Pulsa & Kuota", "Pesanan", "Pengaturan"];
-  const upd = (fn: (d: KumoData) => KumoData) => setData((d: KumoData) => fn(structuredClone(d)));
-  return (
-    <div className="fixed inset-0 z-[70] bg-[#3b2350]/60 p-2 sm:p-4" onClick={close}>
-      <div className="anim-fadeup mx-auto flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-[1.8rem] border-4 border-white bg-[#fff8fc] shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between bg-[#7b2d8b] px-4 py-3 text-white">
-          <h3 className="text-lg font-extrabold">👑 Panel Owner Kumo Collective</h3>
-          <button onClick={close} className="rounded-full bg-white/20 px-3 py-1 font-extrabold">✕ Tutup</button>
-        </div>
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b-2 border-[#ffd6e8] bg-white px-3 py-2">
-          {tabs.map((t) => <button key={t} onClick={() => setTab(t)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-extrabold ${tab === t ? "bg-[#ff477e] text-white" : "bg-[#ffe5ec] text-[#c9184a]"}`}>{t}</button>)}
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
-          {tab === "Produk" && <OwnerProducts data={data} upd={upd} setToast={setToast} />}
-          {tab === "Cek Status" && <OwnerStatus data={data} upd={upd} />}
-          {tab === "Aplikasi HP" && <OwnerApps data={data} upd={upd} setToast={setToast} />}
-          {tab === "Robux" && <OwnerPacks title="💎 Price List Robux" packs={data.robux} save={(packs: Pack[]) => upd((d) => ({ ...d, robux: packs }))} />}
-          {tab === "Pulsa & Kuota" && <>
-            <OwnerPacks title="📞 Paket Pulsa" packs={data.pulsa} save={(packs: Pack[]) => upd((d) => ({ ...d, pulsa: packs }))} />
-            <div className="mt-5"><OwnerPacks title="📶 Paket Kuota" packs={data.kuota} save={(packs: Pack[]) => upd((d) => ({ ...d, kuota: packs }))} /></div>
-          </>}
-          {tab === "Pesanan" && <OwnerOrders data={data} upd={upd} />}
-          {tab === "Pengaturan" && <OwnerSettings data={data} upd={upd} setToast={setToast} />}
-        </div>
-        <p className="border-t-2 border-[#ffd6e8] bg-white px-4 py-2 text-center text-xs font-bold text-gray-400">Perubahan tersimpan otomatis di browser ini (localStorage). Versi Supabase menyusul setelah deploy.</p>
-      </div>
-    </div>
-  );
-}
-
-function OwnerProducts({ data, upd, setToast }: any) {
-  const [editId, setEditId] = useState<string | null>(null);
-  const blank: Product = { id: "", name: "", category: "Editing APK", variant: "", desc: "", price: 0, stock: 0, active: true, label: "", icon: "☁️", color: "#ffd6e8", arrival: false, arrivalOrder: 99 };
-  const [form, setForm] = useState<Product>(blank);
-  const save = () => {
-    if (!form.name.trim()) return setToast("Nama produk wajib diisi");
-    upd((d: KumoData) => {
-      if (editId) d.products = d.products.map((p: Product) => p.id === editId ? form : p);
-      else d.products = [...d.products, { ...form, id: uid() }];
-      return d;
-    });
-    setForm(blank); setEditId(null); setToast("Produk tersimpan ✓");
-  };
-  return <div>
-    <div className="rounded-3xl border-2 border-[#ffd6e8] bg-white p-3">
-      <h4 className="mb-2 font-extrabold text-[#7b2d8b]">{editId ? "✏️ Edit Produk" : "➕ Tambah Produk"}</h4>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Field label="Nama produk"><input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Alight Motion" /></Field>
-        <Field label="Kategori"><select className={inputCls} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.slice(1).map((c) => <option key={c}>{c}</option>)}</select></Field>
-        <Field label="Varian / durasi"><input className={inputCls} value={form.variant} onChange={(e) => setForm({ ...form, variant: e.target.value })} placeholder="Private 1 Tahun" /></Field>
-        <Field label="Harga (Rp)"><input type="number" className={inputCls} value={form.price} onChange={(e) => setForm({ ...form, price: +e.target.value })} /></Field>
-        <Field label="Harga coret (opsional)"><input type="number" className={inputCls} value={form.oldPrice || ""} onChange={(e) => setForm({ ...form, oldPrice: e.target.value ? +e.target.value : undefined })} /></Field>
-        <Field label="Stok"><input type="number" className={inputCls} value={form.stock} onChange={(e) => setForm({ ...form, stock: +e.target.value })} /></Field>
-        <Field label="Label"><select className={inputCls} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value as Product["label"] })}><option value="">Tanpa label</option><option>NEW</option><option>HOT</option><option>SALE</option></select></Field>
-        <Field label="Ikon emoji"><input className={inputCls} value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} /></Field>
-        <Field label="Warna ikon"><input type="color" className="h-10 w-full rounded-xl border-2 border-[#ffd6e8] bg-white" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} /></Field>
-        <Field label="Urutan Arrival"><input type="number" className={inputCls} value={form.arrivalOrder} onChange={(e) => setForm({ ...form, arrivalOrder: +e.target.value })} /></Field>
-        <div className="flex items-end gap-3 pb-1">
-          <label className="flex items-center gap-1 text-sm font-extrabold"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="accent-[#ff477e]" /> Aktif</label>
-          <label className="flex items-center gap-1 text-sm font-extrabold"><input type="checkbox" checked={form.arrival} onChange={(e) => setForm({ ...form, arrival: e.target.checked })} className="accent-[#ff477e]" /> Arrival</label>
-        </div>
-        <Field label="Ikon produk (upload gambar)">
-          <input type="file" accept="image/*" className="text-sm font-bold" onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0], (url) => setForm((f) => ({ ...f, iconImage: url })))} />
-        </Field>
-      </div>
-      <Field label="Deskripsi"><textarea className={inputCls + " mt-2"} rows={2} value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} /></Field>
-      <div className="mt-2 flex items-center gap-2">
-        <ProductIcon p={form} size={48} />
-        {form.iconImage && <button onClick={() => setForm({ ...form, iconImage: undefined })} className="rounded-full bg-gray-200 px-3 py-1 text-sm font-extrabold">Hapus ikon gambar</button>}
-        <button onClick={save} className="rounded-full bg-[#ff477e] px-5 py-2 font-extrabold text-white shadow">{editId ? "Simpan Perubahan" : "Tambah Produk"}</button>
-        {editId && <button onClick={() => { setEditId(null); setForm(blank); }} className="rounded-full bg-gray-200 px-4 py-2 font-extrabold">Batal</button>}
-      </div>
-    </div>
-    <h4 className="mb-2 mt-4 font-extrabold text-[#7b2d8b]">📋 List Produk ({data.products.length})</h4>
-    <div className="grid gap-2">
-      {data.products.map((p: Product) => (
-        <div key={p.id} className={`flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2.5 shadow-sm ${p.active ? "" : "opacity-50"}`}>
-          <ProductIcon p={p} size={44} />
-          <div className="min-w-32 flex-1">
-            <p className="font-extrabold leading-tight">{p.name} {p.label && <span className="rounded-full bg-[#ff477e] px-1.5 text-[10px] text-white">{p.label}</span>}</p>
-            <p className="text-xs font-bold text-gray-500">{p.category} • {p.variant} • {rp(p.price)} • stok {p.stock}{p.arrival ? " • Arrival #" + p.arrivalOrder : ""}</p>
-          </div>
-          <button onClick={() => upd((d: KumoData) => { const x = d.products.find((y) => y.id === p.id)!; x.active = !x.active; return d; })} className={`rounded-full px-3 py-1 text-sm font-extrabold ${p.active ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{p.active ? "Aktif" : "Nonaktif"}</button>
-          <button onClick={() => { setEditId(p.id); setForm(p); }} className="rounded-full bg-[#e0e7ff] px-3 py-1 text-sm font-extrabold text-indigo-700">Edit</button>
-          <button onClick={() => { if (confirm("Hapus produk " + p.name + "?")) upd((d: KumoData) => ({ ...d, products: d.products.filter((y) => y.id !== p.id) })); }} className="rounded-full bg-red-100 px-3 py-1 text-sm font-extrabold text-red-600">Hapus</button>
-        </div>))}
-    </div>
-  </div>;
-}
-
-function OwnerStatus({ data, upd }: any) {
-  const aktif = data.products.filter((p: Product) => p.active).length;
-  const habis = data.products.filter((p: Product) => p.stock <= 0).length;
-  return <div>
-    <div className="mb-3 grid grid-cols-3 gap-2 text-center">
-      {[["Total produk", data.products.length], ["Aktif", aktif], ["Stok habis", habis]].map(([l, n]) =>
-        <div key={l as string} className="rounded-3xl bg-white p-3 shadow-sm"><p className="text-2xl font-extrabold text-[#c9184a]">{n}</p><p className="text-xs font-extrabold text-gray-500">{l}</p></div>)}
-    </div>
-    <div className="grid gap-2">
-      {data.products.map((p: Product) => (
-        <div key={p.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2.5 shadow-sm">
-          <ProductIcon p={p} size={40} />
-          <div className="min-w-32 flex-1">
-            <p className="font-extrabold leading-tight">{p.name}</p>
-            <p className="text-xs font-bold text-gray-500">{p.active ? "🟢 Aktif" : "⚪ Nonaktif"} • {p.label || "tanpa label"} • {p.arrival ? "di Arrival" : "katalog saja"}</p>
-          </div>
-          <div className="flex items-center gap-1 font-extrabold">
-            <button aria-label="Kurangi stok" onClick={() => upd((d: KumoData) => { const x = d.products.find((y) => y.id === p.id)!; x.stock = Math.max(0, x.stock - 1); return d; })} className="rounded-full bg-[#ffe5ec] px-2.5 py-1">−</button>
-            <span className={p.stock <= 0 ? "text-red-500" : ""}>stok {p.stock}</span>
-            <button aria-label="Tambah stok" onClick={() => upd((d: KumoData) => { const x = d.products.find((y) => y.id === p.id)!; x.stock += 1; return d; })} className="rounded-full bg-[#ffe5ec] px-2.5 py-1">+</button>
-          </div>
-          <select value={p.label} onChange={(e) => upd((d: KumoData) => { d.products.find((y) => y.id === p.id)!.label = e.target.value as Product["label"]; return d; })} className="rounded-full border-2 border-[#ffd6e8] px-2 py-1 text-sm font-extrabold">
-            <option value="">Tanpa label</option><option>NEW</option><option>HOT</option><option>SALE</option>
-          </select>
-          <button onClick={() => upd((d: KumoData) => { const x = d.products.find((y) => y.id === p.id)!; x.active = !x.active; return d; })} className={`rounded-full px-3 py-1 text-sm font-extrabold ${p.active ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{p.active ? "Aktif" : "Nonaktif"}</button>
-        </div>))}
-    </div>
-  </div>;
-}
-
-function OwnerApps({ data, upd, setToast }: any) {
-  const blank: PhoneApp = { id: "", name: "", icon: "☁️", color: "#ffd6e8", type: "info", url: "", active: true, order: 99 };
-  const [form, setForm] = useState<PhoneApp>(blank);
-  const [editId, setEditId] = useState<string | null>(null);
-  const save = () => {
-    if (!form.name.trim()) return setToast("Nama aplikasi wajib diisi");
-    upd((d: KumoData) => {
-      if (editId) d.apps = d.apps.map((a) => a.id === editId ? form : a);
-      else d.apps = [...d.apps, { ...form, id: uid() }];
-      return d;
-    });
-    setForm(blank); setEditId(null); setToast("Aplikasi HP tersimpan ✓");
-  };
-  const move = (id: string, dir: number) => upd((d: KumoData) => {
-    const sorted = [...d.apps].sort((a, b) => a.order - b.order);
-    const i = sorted.findIndex((a) => a.id === id); const j = i + dir;
-    if (j < 0 || j >= sorted.length) return d;
-    [sorted[i].order, sorted[j].order] = [sorted[j].order, sorted[i].order];
-    d.apps = sorted; return d;
-  });
-  return <div>
-    <div className="rounded-3xl border-2 border-[#ffd6e8] bg-white p-3">
-      <h4 className="mb-2 font-extrabold text-[#7b2d8b]">{editId ? "✏️ Edit Aplikasi HP" : "➕ Tambah Aplikasi HP"}</h4>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Field label="Nama aplikasi"><input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
-        <Field label="Jenis menu"><select className={inputCls} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as PhoneApp["type"] })}>
-          <option value="store">Kumo Store</option><option value="robux">Robux</option><option value="pulsa">Pulsa & Kuota</option>
-          <option value="link">Link (WA/Telegram/FB/IG)</option><option value="browser">Browser</option><option value="gallery">Gallery</option>
-          <option value="settings">Settings</option><option value="info">Info / link lain</option></select></Field>
-        <Field label="Ikon emoji"><input className={inputCls} value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} /></Field>
-        <Field label="Warna ikon"><input type="color" className="h-10 w-full rounded-xl border-2 border-[#ffd6e8] bg-white" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} /></Field>
-        <Field label="Link tujuan (untuk menu link)"><input className={inputCls} value={form.url || ""} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://…" /></Field>
-        <Field label="Ikon aplikasi (upload gambar)"><input type="file" accept="image/*" className="text-sm font-bold" onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0], (url) => setForm((f) => ({ ...f, iconImage: url })))} /></Field>
-      </div>
-      <div className="mt-2 flex items-center gap-2">
-        {form.iconImage ? <img src={form.iconImage} alt="" className="h-12 w-12 rounded-2xl object-cover shadow" />
-          : <span style={{ background: form.color }} className="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl shadow">{form.icon}</span>}
-        {form.iconImage && <button onClick={() => setForm({ ...form, iconImage: undefined })} className="rounded-full bg-gray-200 px-3 py-1 text-sm font-extrabold">Hapus ikon gambar</button>}
-        <label className="flex items-center gap-1 text-sm font-extrabold"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="accent-[#ff477e]" /> Tampil di HP</label>
-        <button onClick={save} className="rounded-full bg-[#ff477e] px-5 py-2 font-extrabold text-white shadow">{editId ? "Simpan Perubahan" : "Tambah Aplikasi"}</button>
-        {editId && <button onClick={() => { setEditId(null); setForm(blank); }} className="rounded-full bg-gray-200 px-4 py-2 font-extrabold">Batal</button>}
-      </div>
-    </div>
-    <h4 className="mb-2 mt-4 font-extrabold text-[#7b2d8b]">📱 Menu / Ikon di HP ({data.apps.length})</h4>
-    <div className="grid gap-2">
-      {[...data.apps].sort((a: PhoneApp, b: PhoneApp) => a.order - b.order).map((a: PhoneApp) => (
-        <div key={a.id} className={`flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2.5 shadow-sm ${a.active ? "" : "opacity-50"}`}>
-          {a.iconImage ? <img src={a.iconImage} alt="" className="h-11 w-11 rounded-2xl object-cover shadow" />
-            : <span style={{ background: a.color }} className="flex h-11 w-11 items-center justify-center rounded-2xl text-2xl shadow">{a.icon}</span>}
-          <div className="min-w-28 flex-1"><p className="font-extrabold leading-tight">{a.name}</p><p className="text-xs font-bold text-gray-500">{a.type}{a.url ? " • " + a.url : ""}</p></div>
-          <button aria-label="Naik" onClick={() => move(a.id, -1)} className="rounded-full bg-[#ffe5ec] px-2.5 py-1 font-extrabold">↑</button>
-          <button aria-label="Turun" onClick={() => move(a.id, 1)} className="rounded-full bg-[#ffe5ec] px-2.5 py-1 font-extrabold">↓</button>
-          <button onClick={() => upd((d: KumoData) => { const x = d.apps.find((y) => y.id === a.id)!; x.active = !x.active; return d; })} className={`rounded-full px-3 py-1 text-sm font-extrabold ${a.active ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{a.active ? "Tampil" : "Sembunyi"}</button>
-          <button onClick={() => { setEditId(a.id); setForm(a); }} className="rounded-full bg-[#e0e7ff] px-3 py-1 text-sm font-extrabold text-indigo-700">Edit</button>
-          <button onClick={() => { if (confirm("Hapus aplikasi " + a.name + " dari HP?")) upd((d: KumoData) => ({ ...d, apps: d.apps.filter((y) => y.id !== a.id) })); }} className="rounded-full bg-red-100 px-3 py-1 text-sm font-extrabold text-red-600">Hapus</button>
-        </div>))}
-    </div>
-  </div>;
-}
-
-function OwnerPacks({ title, packs, save }: { title: string; packs: Pack[]; save: (p: Pack[]) => void }) {
-  const [label, setLabel] = useState(""); const [price, setPrice] = useState("");
-  return <div>
-    <h4 className="mb-2 font-extrabold text-[#7b2d8b]">{title}</h4>
-    <p className="mb-2 text-sm font-bold text-gray-500">Kosongkan harga = tampil “Tanya admin” di HP.</p>
-    <div className="grid gap-2">
-      {packs.map((p) => (
-        <div key={p.id} className={`flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2.5 shadow-sm ${p.active ? "" : "opacity-50"}`}>
-          <input className={inputCls + " min-w-36 flex-1"} value={p.label} onChange={(e) => save(packs.map((x) => x.id === p.id ? { ...x, label: e.target.value } : x))} />
-          <input type="number" placeholder="Tanya admin" className={inputCls + " w-32"} value={p.price ?? ""} onChange={(e) => save(packs.map((x) => x.id === p.id ? { ...x, price: e.target.value ? +e.target.value : null, note: undefined } : x))} />
-          {p.note && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-700">{p.note}</span>}
-          <button onClick={() => save(packs.map((x) => x.id === p.id ? { ...x, active: !x.active } : x))} className={`rounded-full px-3 py-1 text-sm font-extrabold ${p.active ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600"}`}>{p.active ? "Aktif" : "Nonaktif"}</button>
-          <button onClick={() => { if (confirm("Hapus paket " + p.label + "?")) save(packs.filter((x) => x.id !== p.id)); }} className="rounded-full bg-red-100 px-3 py-1 text-sm font-extrabold text-red-600">Hapus</button>
-        </div>))}
-    </div>
-    <div className="mt-3 flex flex-wrap gap-2 rounded-3xl border-2 border-dashed border-[#ffb3c6] bg-white p-3">
-      <input className={inputCls + " min-w-36 flex-1"} placeholder="Nama paket baru" value={label} onChange={(e) => setLabel(e.target.value)} />
-      <input type="number" className={inputCls + " w-32"} placeholder="Harga (opsional)" value={price} onChange={(e) => setPrice(e.target.value)} />
-      <button onClick={() => { if (!label.trim()) return; save([...packs, { id: uid(), label, price: price ? +price : null, active: true }]); setLabel(""); setPrice(""); }} className="rounded-full bg-[#ff477e] px-4 py-2 font-extrabold text-white">➕ Tambah Paket</button>
-    </div>
-  </div>;
-}
-
-function OwnerOrders({ data, upd }: any) {
-  if (!data.orders.length) return <p className="rounded-3xl bg-white p-6 text-center font-bold text-gray-500">Belum ada pesanan masuk 🧾</p>;
-  return <div className="grid gap-2">
-    {data.orders.map((o: any) => (
-      <div key={o.code} className="rounded-2xl bg-white p-3 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <b className="text-[#7b2d8b]">{o.code}</b>
-          <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold text-white ${o.status === "PAID" ? "bg-green-500" : o.status === "BATAL" ? "bg-gray-400" : "bg-amber-500"}`}>{o.status}</span>
-          <span className="text-sm font-bold text-gray-500">{new Date(o.created).toLocaleString("id-ID")}</span>
-          <span className="ml-auto font-extrabold text-[#c9184a]">{rp(o.total)}</span>
-        </div>
-        <p className="mt-1 font-bold text-gray-700">{o.items}</p>
-        <p className="text-sm font-bold text-gray-500">{o.name} — {o.contact}</p>
-        <div className="mt-2 flex gap-2">
-          <button onClick={() => upd((d: KumoData) => { d.orders.find((x) => x.code === o.code)!.status = "PAID"; return d; })} className="rounded-full bg-green-500 px-4 py-1.5 font-extrabold text-white">✓ Verifikasi PAID</button>
-          <button onClick={() => upd((d: KumoData) => { d.orders.find((x) => x.code === o.code)!.status = "MENUNGGU"; return d; })} className="rounded-full bg-amber-100 px-4 py-1.5 font-extrabold text-amber-700">Menunggu</button>
-          <button onClick={() => upd((d: KumoData) => { d.orders.find((x) => x.code === o.code)!.status = "BATAL"; return d; })} className="rounded-full bg-gray-200 px-4 py-1.5 font-extrabold text-gray-600">Batalkan</button>
-        </div>
-      </div>))}
-  </div>;
-}
-
-function OwnerSettings({ data, upd, setToast }: any) {
-  const s = data.settings;
-  const set = (k: string, v: string) => upd((d: KumoData) => ({ ...d, settings: { ...d.settings, [k]: v } }));
-  return <div className="grid gap-3">
-    <div className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 sm:grid-cols-2">
-      <Field label="Nama toko"><input className={inputCls} value={s.storeName} onChange={(e) => set("storeName", e.target.value)} /></Field>
-      <Field label="Jam buka"><input className={inputCls} value={s.hours} onChange={(e) => set("hours", e.target.value)} /></Field>
-      <Field label="Teks booting HP"><input className={inputCls} value={s.bootText} onChange={(e) => set("bootText", e.target.value)} /></Field>
-      <Field label="Nomor WhatsApp admin (628…)"><input className={inputCls} value={s.waAdmin} onChange={(e) => set("waAdmin", e.target.value)} placeholder="Kosong = order ke grup WA" /></Field>
-      <Field label="Link grup WhatsApp"><input className={inputCls} value={s.waGroup} onChange={(e) => set("waGroup", e.target.value)} /></Field>
-      <Field label="Link grup Telegram"><input className={inputCls} value={s.tgGroup} onChange={(e) => set("tgGroup", e.target.value)} /></Field>
-      <Field label="Link bot order"><input className={inputCls} value={s.bot} onChange={(e) => set("bot", e.target.value)} /></Field>
-      <Field label="Link Facebook (kosong = link menyusul)"><input className={inputCls} value={s.fb} onChange={(e) => set("fb", e.target.value)} /></Field>
-      <Field label="Link Instagram (kosong = link menyusul)"><input className={inputCls} value={s.ig} onChange={(e) => set("ig", e.target.value)} /></Field>
-      <Field label="Wallpaper HP">
-        <select className={inputCls} value={s.wallpaper} onChange={(e) => set("wallpaper", e.target.value)}>
-          <option value="/assets/banner/banner-kumo-collective.webp">Banner Kumo</option>
-          <option value="/assets/mentahan/background-kue-stroberi.jpg">Kue Stroberi</option>
-          <option value="/assets/banner/logo-kumo-collection-robux.webp">Logo Robux</option>
-          <option value="/assets/banner/logo-kumo-pulsa-kuota.webp">Pulsa & Kuota</option>
-        </select>
-      </Field>
-    </div>
-    <div className="flex flex-wrap gap-2">
-      <button onClick={() => setToast("Pengaturan tersimpan ✓")} className="rounded-full bg-[#ff477e] px-5 py-2 font-extrabold text-white shadow">Simpan Pengaturan</button>
-      <button onClick={() => { if (confirm("Reset semua data ke awal? Produk, aplikasi, harga, dan pesanan kembali seperti semula.")) { localStorage.removeItem(KEY); location.reload(); } }} className="rounded-full bg-red-100 px-5 py-2 font-extrabold text-red-600">Reset Data Awal</button>
-    </div>
-    <p className="rounded-2xl bg-[#fff3b0] p-3 text-sm font-bold">💸 Pembayaran tetap DANA manual. Status PAID hanya diubah owner setelah verifikasi bukti bayar di tab Pesanan.</p>
-  </div>;
 }

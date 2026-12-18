@@ -13,7 +13,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Panel Owner: tombol **👑 Panel Owner** di halaman utama, atau buka `/owner`.
+Panel Owner sudah dihapus atas permintaan owner (2026-12-18); stok/APK baru diberikan ke Max untuk dimasukkan ke kode.
 
 ## Panel Owner (lengkap & tertata)
 
@@ -47,8 +47,7 @@ pernah masuk frontend/chat. Push GitHub + deploy Vercel menunggu auth owner.
 ## Struktur folder
 
 ```
-app/page.tsx        halaman utama + HP virtual + panel owner
-app/owner/page.tsx  jalan pintas ke panel owner
+app/page.tsx        halaman utama + HP virtual
 app/globals.css     tema checker pastel, kue stroberi, animasi
 lib/store.ts        tipe data + data awal pricelist
 assets/             mentahan yang dipakai saja (sumber)
