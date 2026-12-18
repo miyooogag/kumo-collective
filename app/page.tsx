@@ -89,7 +89,6 @@ export default function Home() {
             <p className="text-sm font-bold text-[#9d6bc2]">APK premium • Robux • Pulsa &amp; Kuota — buka {data.settings.hours} WIB, bayar DANA</p>
           </div>
           <button onClick={() => setCheckout(true)} className="rounded-full bg-[#ff8fab] px-4 py-2 font-extrabold text-white shadow hover:bg-[#ff7096]">🛒 Keranjang ({cart.reduce((s, c) => s + c.qty, 0)})</button>
-          <button onClick={() => setOwner(true)} className="rounded-full bg-[#7b2d8b] px-4 py-2 font-extrabold text-white shadow hover:bg-[#5e1f6b]">👑 Panel Owner</button>
         </header>
 
         <div className="grid gap-4 lg:grid-cols-[1.25fr_.85fr]">
@@ -146,7 +145,7 @@ export default function Home() {
               toggleFav={toggleFav} setData={setData} setToast={setToast} detail={detail} checkout={checkout} setCart={setCart} cartTotal={cartTotal} />
           </section>
         </div>
-        <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡ • <button className="underline" onClick={() => setOwner(true)}>Panel Owner</button></footer>
+        <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡</footer>
       </div>
 
       {catalogCat && (
