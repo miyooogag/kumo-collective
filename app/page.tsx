@@ -316,6 +316,7 @@ function AppScreen(props: any) {
     return "";
   }, [nomor]);
   const [opManual, setOpManual] = useState("");
+  const [catOpen, setCatOpen] = useState<string | null>(null);
   const op = opManual || operator;
 
   if (app.type === "link") {
@@ -394,12 +395,61 @@ function AppScreen(props: any) {
   const favs = data.products.filter((p: Product) => data.favorites.includes(p.id));
   return <div className="flex min-h-full flex-col">
     <div className="flex-1 p-3 pb-20">
+      {catOpen ? (
+        <div key={catOpen} className="anim-slidein">
+          <button onClick={() => setCatOpen(null)} className="rounded-full bg-[#ffe5ec] px-3 py-1 font-extrabold text-[#c9184a]">‹ Kembali</button>
+          <div className="mt-2 flex items-center gap-3 rounded-3xl bg-white p-3 shadow-sm">
+            <ProductIcon p={data.products.find((x: Product) => x.name === catOpen)} size={54} />
+            <div><h4 className="text-lg font-extrabold leading-tight text-[#590d22]">{catOpen}</h4>
+            <p className="text-xs font-bold text-gray-500">Pilih jenisnya, harga langsung kelihatan ♡</p></div>
+          </div>
+          <MiniList list={data.products.filter((p: Product) => p.active && p.name === catOpen)} {...props} />
+        </div>
+      ) : <>
       {storeTab === "Beranda" && <>
         <img src="/assets/banner/banner-kumo-collective.webp" alt="" className="w-full rounded-3xl shadow" />
-        <h4 className="mt-3 font-extrabold text-[#7b2d8b]">🔥 Lagi HOT</h4>
-        <MiniList list={data.products.filter((p: Product) => p.active && p.label === "HOT")} {...props} />
+        <h4 className="mt-3 font-extrabold text-[#7b2d8b]">🔥 APK HOT</h4>
+        <div className="mt-2 grid grid-cols-4 gap-2">
+          {["Neflix","Duolingo Super","Canva pro","Capcut pro","Disney+","alightmation","Viu Premium","YouTube Premium"].map((name) => {
+            const first = data.products.find((x: Product) => x.active && x.name === name);
+            if (!first) return null;
+            const min = Math.min(...data.products.filter((x: Product) => x.active && x.name === name).map((x: Product) => x.price));
+            return <button key={name} onClick={() => setCatOpen(name)} className="flex flex-col items-center gap-1 rounded-3xl bg-white p-2 shadow-sm transition active:scale-95">
+              <ProductIcon p={first} size={48} />
+              <span className="line-clamp-1 text-[11px] font-extrabold leading-tight text-[#590d22]">{name}</span>
+              <span className="text-[10px] font-bold text-[#c9184a]">mulai {rp(min)}</span>
+            </button>;
+          })}
+        </div>
+        <h4 className="mt-4 font-extrabold text-[#7b2d8b]">🧺 Semua Kategori</h4>
+        <div className="mt-2 grid gap-2">
+          {[...new Set(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
+            const first = data.products.find((x: Product) => x.active && x.name === name);
+            const count = data.products.filter((x: Product) => x.active && x.name === name).length;
+            const min = Math.min(...data.products.filter((x: Product) => x.active && x.name === name).map((x: Product) => x.price));
+            return <button key={name} onClick={() => setCatOpen(name)} className="flex items-center gap-3 rounded-3xl bg-white p-2.5 text-left shadow-sm transition active:scale-[.98]">
+              <ProductIcon p={first} size={46} />
+              <span className="min-w-0 flex-1"><span className="block truncate font-extrabold text-[#590d22]">{name}</span>
+              <span className="text-xs font-bold text-gray-500">{count} pilihan • mulai {rp(min)}</span></span>
+              <span className="text-xl font-extrabold text-[#ff8fab]">›</span>
+            </button>;
+          })}
+        </div>
       </>}
-      {storeTab === "Koleksi APK" && <MiniList list={data.products.filter((p: Product) => p.active)} {...props} />}
+      {storeTab === "Koleksi APK" && <div className="grid gap-2">
+        {[...new Set(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
+          const first = data.products.find((x: Product) => x.active && x.name === name);
+          const count = data.products.filter((x: Product) => x.active && x.name === name).length;
+          const min = Math.min(...data.products.filter((x: Product) => x.active && x.name === name).map((x: Product) => x.price));
+          return <button key={name} onClick={() => setCatOpen(name)} className="flex items-center gap-3 rounded-3xl bg-white p-2.5 text-left shadow-sm transition active:scale-[.98]">
+            <ProductIcon p={first} size={46} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-extrabold text-[#590d22]">{name}</span>
+            <span className="text-xs font-bold text-gray-500">{count} pilihan • mulai {rp(min)}</span></span>
+            <span className="text-xl font-extrabold text-[#ff8fab]">›</span>
+          </button>;
+        })}
+      </div>}
+      </>}
       {storeTab === "Favorit" && (favs.length ? <MiniList list={favs} {...props} /> : <p className="p-4 text-center font-bold text-gray-500">Belum ada favorit 🤍 ketuk hati di produk ya.</p>)}
       {storeTab === "Riwayat" && (data.orders.length ? data.orders.map((o: any) =>
         <div key={o.code} className="mb-2 rounded-2xl bg-white p-3 font-bold shadow-sm">

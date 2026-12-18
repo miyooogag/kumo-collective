@@ -18,12 +18,14 @@ body { font-family: 'Baloo 2', system-ui, sans-serif; color: #4a2b5c; }
 @keyframes sparkle { 0%,100% { opacity: .15; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(40deg); } }
 @keyframes coinBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes loadbar { from { width: 4%; } to { width: 100%; } }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes neonPulse { 0%,100% { box-shadow: 0 0 0 3px rgba(255,143,171,.55), 0 0 18px rgba(255,143,171,.9); } 50% { box-shadow: 0 0 0 6px rgba(255,143,171,.25), 0 0 30px rgba(255,143,171,1); } }
 .anim-floaty { animation: floaty 2.6s ease-in-out infinite; }
 .anim-drop { animation: dropBounce .7s cubic-bezier(.34,1.56,.64,1) both; }
 .anim-sparkle { animation: sparkle 1.6s ease-in-out infinite; }
 .anim-coin { animation: coinBounce .8s ease-in-out infinite; }
+.anim-slidein { animation: slideIn .38s cubic-bezier(.32,.72,.24,1) both; }
 .anim-fadeup { animation: fadeUp .35s ease both; }
 .power-neon { animation: neonPulse 1.4s ease-in-out infinite; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
