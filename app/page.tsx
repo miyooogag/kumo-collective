@@ -22,6 +22,7 @@ export default function Home() {
   const [currentApp, setCurrentApp] = useState<PhoneApp | null>(null);
   const [storeTab, setStoreTab] = useState("Beranda");
   const [toast, setToast] = useState("");
+  const [catalogCat, setCatalogCat] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -148,20 +149,20 @@ export default function Home() {
                 {CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`whitespace-nowrap rounded-full px-3 py-1 text-sm font-extrabold shadow ${cat === c ? "bg-[#ff477e] text-white" : "bg-white/90 text-[#a4133c]"}`}>{c}</button>)}
               </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {catalog.map((p) => (
-                  <article key={p.id} className="relative rounded-3xl border-2 border-white bg-white/92 bg-white/90 p-3 shadow transition hover:-translate-y-0.5">
-                    {p.label && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#ff477e] px-2 text-[11px] font-extrabold text-white">{p.label}</span>}
-                    <button aria-label="Favorit" onClick={() => toggleFav(p.id)} className="absolute right-2 top-2 z-10 text-lg">{data.favorites.includes(p.id) ? "💗" : "🤍"}</button>
-                    <ProductIcon p={p} size={58} />
-                    <h3 className="mt-1 line-clamp-2 min-h-10 font-extrabold leading-tight text-[#590d22]">{p.name}</h3>
-                    <p className="text-xs font-bold text-gray-500">{p.variant} • stok {p.stock > 0 ? p.stock : "habis"}</p>
-                    <p className="font-extrabold text-[#c9184a]">{p.oldPrice && <s className="mr-1 text-xs text-gray-400">{rp(p.oldPrice)}</s>}{rp(p.price)}</p>
-                    <div className="mt-1 flex gap-1.5">
-                      <button onClick={() => setDetail(p)} className="flex-1 rounded-full bg-[#ffe5ec] py-1 text-sm font-extrabold text-[#c9184a]">Detail</button>
-                      <button disabled={p.stock <= 0} onClick={() => addCart(p)} className="flex-1 rounded-full bg-[#ff477e] py-1 text-sm font-extrabold text-white disabled:opacity-40">Beli</button>
-                    </div>
-                  </article>
-                ))}
+                {[...new Set<string>(catalog.map((p) => p.name))].map((name) => {
+                  const items = catalog.filter((p) => p.name === name);
+                  const first = items[0];
+                  const min = Math.min(...items.map((p) => p.price));
+                  return (
+                  <article key={name} className="relative rounded-3xl border-2 border-white bg-white/90 p-3 shadow transition hover:-translate-y-0.5">
+                    {first.label && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#ff477e] px-2 text-[11px] font-extrabold text-white">{first.label}</span>}
+                    <ProductIcon p={first} size={58} />
+                    <h3 className="mt-1 line-clamp-2 min-h-10 font-extrabold leading-tight text-[#590d22]">{name}</h3>
+                    <p className="text-xs font-bold text-gray-500">{items.length} pilihan jenis</p>
+                    <p className="font-extrabold text-[#c9184a]">mulai {rp(min)}</p>
+                    <button onClick={() => setCatalogCat(name)} className="mt-1 w-full rounded-full bg-[#ff477e] py-1.5 text-sm font-extrabold text-white">Lihat Jenisnya ›</button>
+                  </article>);
+                })}
                 {!catalog.length && <p className="col-span-full rounded-2xl bg-white/85 p-4 text-center font-bold">Nggak ketemu 🥲 coba kata lain ya.</p>}
               </div>
             </div>
@@ -181,6 +182,32 @@ export default function Home() {
         <footer className="mt-3 text-center text-sm font-bold text-[#9d6bc2]">Kumo Collective ☁️ dibuat dengan ♡ • <button className="underline" onClick={() => setOwner(true)}>Panel Owner</button></footer>
       </div>
 
+      {catalogCat && (
+        <div className="fixed inset-0 z-[65] flex items-end justify-center bg-[#3b2350]/60 p-2 sm:items-center" onClick={() => setCatalogCat(null)}>
+          <div className="anim-slidein max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[1.8rem] border-4 border-white bg-[#fff8fc] p-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-2 flex items-center justify-between">
+              <button onClick={() => setCatalogCat(null)} className="rounded-full bg-[#ffe5ec] px-3 py-1 font-extrabold text-[#c9184a]">‹ Kembali</button>
+              <h3 className="text-lg font-extrabold text-[#7b2d8b]">{catalogCat}</h3><span className="w-20" />
+            </div>
+            <div className="grid gap-2">
+              {data.products.filter((p) => p.active && p.name === catalogCat).map((p) => (
+                <div key={p.id} className="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-sm">
+                  <ProductIcon p={p} size={50} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-extrabold leading-tight text-[#590d22]">{p.variant}</p>
+                    <p className="text-xs font-bold text-gray-500">stok {p.stock > 0 ? p.stock : "habis"}</p>
+                    <p className="font-extrabold text-[#c9184a]">{rp(p.price)}</p>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <button onClick={() => setDetail(p)} className="rounded-full bg-[#ffe5ec] px-3 py-1 text-sm font-extrabold text-[#c9184a]">Detail</button>
+                    <button disabled={p.stock <= 0} onClick={() => addCart(p)} className="rounded-full bg-[#ff477e] px-3 py-1 text-sm font-extrabold text-white disabled:opacity-40">Beli</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {detail && <DetailModal data={data} p={detail} close={() => setDetail(null)} addCart={addCart} fav={data.favorites.includes(detail.id)} toggleFav={toggleFav} />}
       {checkout && <CheckoutModal data={data} setData={setData} cart={cart} setCart={setCart} total={cartTotal} close={() => setCheckout(false)} setToast={setToast} />}
       {owner && <OwnerPanel data={data} setData={setData} close={() => setOwner(false)} setToast={setToast} />}
@@ -189,7 +216,22 @@ export default function Home() {
   );
 }
 
+const BUNDLE_ICONS: Record<string, string[]> = {
+  bundle1: ["/assets/app/viu.jpg", "/assets/app/alight.jpg"],
+  bundle2: ["/assets/app/duolingo.jpg", "/assets/app/alight.jpg"],
+  bundle3: ["/assets/app/canva.jpg", "/assets/app/alight.jpg"],
+  bundle4: ["/assets/app/netflix.jpg", "/assets/app/viu.jpg"],
+  bundle5: ["/assets/app/capcut.jpg", "/assets/app/alight.jpg"],
+};
 export function ProductIcon({ p, size }: { p: Product; size: number }) {
+  const bundle = BUNDLE_ICONS[p.id];
+  if (bundle) return (
+    <div style={{ width: size, height: size }} className="relative shrink-0">
+      <img src={bundle[0]} alt="" style={{ width: size * 0.72, height: size * 0.72 }} className="absolute left-0 top-0 rounded-[28%] border-2 border-white object-cover shadow" />
+      <img src={bundle[1]} alt="" style={{ width: size * 0.72, height: size * 0.72 }} className="absolute bottom-0 right-0 rounded-[28%] border-2 border-white object-cover shadow" />
+      <span className="absolute -right-1 -top-1 rounded-full bg-[#ff477e] px-1 text-[10px] font-extrabold text-white shadow">+</span>
+    </div>
+  );
   if (p.iconImage) return <img src={p.iconImage} alt={p.name} style={{ width: size, height: size }} className="rounded-[28%] border-2 border-white object-cover shadow" />;
   return <div style={{ width: size, height: size, background: p.color, fontSize: size * 0.48 }} className="flex items-center justify-center rounded-[28%] border-2 border-white shadow">{p.icon || "☁️"}</div>;
 }
