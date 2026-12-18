@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, KumoData, Pack, PhoneApp, Product, SEED, rp, uid } from "@/lib/store";
 
-const KEY = "kumo-collective-v1";
+const KEY = "kumo-collective-v2";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -86,7 +86,7 @@ export default function Home() {
         </header>
 
         <div className="grid gap-4 lg:grid-cols-[1.25fr_.85fr]">
-          <section className="flex min-w-0 flex-col gap-4">
+          <section className="order-2 flex min-w-0 flex-col gap-4 lg:order-1">
             {/* APK Arrival */}
             <div className="cake relative overflow-hidden rounded-[1.6rem] border-4 border-white p-4 shadow-inner">
               <div className="mb-1 flex items-center justify-between">
@@ -166,7 +166,7 @@ export default function Home() {
           </section>
 
           {/* HP virtual */}
-          <section className="flex justify-center lg:sticky lg:top-4 lg:self-start">
+          <section className="order-1 flex justify-center lg:order-2 lg:sticky lg:top-4 lg:self-start">
             <Phone data={data} phone={phone} setPhone={setPhone} powerOn={powerOn} currentApp={currentApp} openApp={openApp}
               cart={cart} addCart={addCart} setDetail={setDetail} setCheckout={setCheckout} storeTab={storeTab} setStoreTab={setStoreTab}
               toggleFav={toggleFav} setData={setData} setToast={setToast} />

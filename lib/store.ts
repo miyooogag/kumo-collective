@@ -45,9 +45,9 @@ export const SEED: KumoData = {
     P("bundle5", "Bundle 5: CapCut + Alight Motion", "Bundle", "Paket Hemat", 8000, "🎁", "#cdb4db", "SALE"),
   ].map((p, i) => ({ ...p, arrivalOrder: i })),
   apps: [
-    { id: "store", name: "Kumo Store", icon: "🏪", iconImage: "/assets/icon/icon-kumo-store.jpg", color: "#ffd6e8", type: "store", active: true, order: 0 },
-    { id: "robux", name: "Robux", icon: "🪙", iconImage: "/assets/banner/logo-kumo-collection-robux.webp", color: "#ffe3b3", type: "robux", active: true, order: 1 },
-    { id: "pulsa", name: "Pulsa & Kuota", icon: "📱", iconImage: "/assets/banner/logo-kumo-pulsa-kuota.webp", color: "#fff3b0", type: "pulsa", active: true, order: 2 },
+    { id: "store", name: "Kumo Store", icon: "🏪", iconImage: "/assets/icon/icon-kumo-store.png", color: "#ffd6e8", type: "store", active: true, order: 0 },
+    { id: "robux", name: "Robux", icon: "🪙", iconImage: "/assets/icon/icon-robux.png", color: "#ffe3b3", type: "robux", active: true, order: 1 },
+    { id: "pulsa", name: "Pulsa & Kuota", icon: "📱", iconImage: "/assets/icon/icon-pulsa.png", color: "#fff3b0", type: "pulsa", active: true, order: 2 },
     { id: "wa", name: "WhatsApp", icon: "💬", color: "#25d366", type: "link", url: "https://chat.whatsapp.com/ED4dZWV2neJJHOkGQ2NE2a?s=cl&p=a&iam=2", active: true, order: 3 },
     { id: "tg", name: "Telegram", icon: "✈️", color: "#229ed9", type: "link", url: "https://t.me/+ybQDNsosCZ8wNWU9", active: true, order: 4 },
     { id: "ig", name: "Instagram", icon: "📸", color: "#e1306c", type: "link", url: "", active: true, order: 5 },
