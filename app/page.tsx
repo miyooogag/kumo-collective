@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KumoData, Pack, PhoneApp, Product, SEED, rp } from "@/lib/store";
 
-const KEY = "kumo-collective-v15";
+const KEY = "kumo-collective-v16";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -354,10 +354,30 @@ function AppScreen(props: any) {
       ["350 Diamonds", 49900], ["355 Diamonds", 49900], ["510 Diamonds", 71900], ["645 Diamonds", 89900],
       ["655 Diamonds", 91900], ["720 Diamonds", 97900], ["1075 Diamonds", 144900], ["1080 Diamonds", 145900],
     ] : [
-      ["5 Diamonds", null], ["12 Diamonds", null], ["28 Diamonds", null], ["44 Diamonds", null],
-      ["59 Diamonds", null], ["85 Diamonds", null], ["170 Diamonds", null], ["240 Diamonds", null],
-      ["296 Diamonds", null], ["408 Diamonds", null], ["568 Diamonds", null], ["875 Diamonds", null],
-      ["2010 Diamonds", null], ["Weekly Diamond Pass", null],
+      ["3 Diamonds", 2500],
+      ["5 Diamonds", 2500],
+      ["10 Diamonds", 4500],
+      ["12 Diamonds", 4900],
+      ["14 Diamonds", 5900],
+      ["18 Diamonds", 7900],
+      ["19 Diamonds", 7900],
+      ["28 Diamonds", 10900],
+      ["36 Diamonds", 13900],
+      ["44 Diamonds", 15900],
+      ["59 Diamonds", 20900],
+      ["74 Diamonds", 25900],
+      ["85 Diamonds", 28900],
+      ["170 Diamonds", 54900],
+      ["222 Diamonds", 71900],
+      ["240 Diamonds", null],
+      ["296 Diamonds", null],
+      ["370 Diamonds", null],
+      ["568 Diamonds", 174900],
+      ["966 Diamonds", 294900],
+      ["2010 Diamonds", 569900],
+      ["Weekly Diamond Pass (WDP)", 34900],
+      ["Weekly Elite Bundle", 19900],
+      ["Monthly Elite Bundle", 96900],
     ];
     return <div className="p-4">
       <div className="flex items-center gap-3 rounded-[1.8rem] bg-white p-3 shadow-sm">
