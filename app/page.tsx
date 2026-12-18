@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, KumoData, Pack, PhoneApp, Product, SEED, rp, uid } from "@/lib/store";
 
-const KEY = "kumo-collective-v8";
+const KEY = "kumo-collective-v9";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -328,6 +328,28 @@ function AppScreen(props: any) {
   const [catOpen, setCatOpen] = useState<string | null>(null);
   const op = opManual || operator;
 
+  if (app.type === "reseller") return <div className="p-4">
+    <div className="rounded-[1.8rem] bg-gradient-to-br from-[#ff8fab] to-[#cdb4f6] p-4 text-center text-white shadow">
+      <div className="text-5xl">👑</div>
+      <h4 className="mt-1 text-xl font-extrabold">Join Reseller Kumo</h4>
+      <p className="text-sm font-bold text-white/90">Jualan bareng, harga reseller, dibimbing sampai bisa ♡</p>
+    </div>
+    {[
+      { nama: "Join Reseller", harga: 2000, ket: "Masuk grup reseller, bisa jualan pakai harga reseller." },
+      { nama: "Join Reseller Privat", harga: 3000, ket: "Grup privat, lebih fokus dan dibimbing lebih dekat." },
+    ].map((o) => (
+      <div key={o.nama} className="mt-3 rounded-3xl bg-white p-4 shadow-sm">
+        <div className="flex items-center justify-between">
+          <h5 className="font-extrabold text-[#590d22]">{o.nama}</h5>
+          <span className="rounded-full bg-[#ffe5ec] px-3 py-1 font-extrabold text-[#c9184a]">{rp(o.harga)}/orang</span>
+        </div>
+        <p className="mt-1 text-sm font-bold text-gray-500">{o.ket}</p>
+        <a href={`https://wa.me/6285196874677?text=${encodeURIComponent(`Halo kak, mau ${o.nama} Kumo Collective ya ♡\nHarga: ${rp(o.harga)}\nMau bayar, lalu minta dimasukkan ke grupnya ya kak.`)}`} target="_blank"
+          className="mt-3 block rounded-full bg-[#25d366] py-3 text-center font-extrabold text-white shadow">💬 Bayar & Minta Masuk Grup</a>
+      </div>
+    ))}
+    <p className="mt-3 text-center text-xs font-bold text-gray-400">Setelah bayar, kirim bukti bayarnya ke nomor itu lalu minta dimasukkan ke grup ya ♡</p>
+  </div>;
   if (app.type === "link") {
     const url = app.id === "wa" ? data.settings.waGroup : app.id === "tg" ? data.settings.tgGroup : app.id === "fb" ? data.settings.fb : app.id === "ig" ? data.settings.ig : app.url;
     return <div className="p-5 text-center">
