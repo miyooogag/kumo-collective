@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, KumoData, Pack, PhoneApp, Product, SEED, rp, uid } from "@/lib/store";
 
-const KEY = "kumo-collective-v9";
+const KEY = "kumo-collective-v10";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 

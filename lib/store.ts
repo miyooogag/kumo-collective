@@ -145,7 +145,7 @@ export const SEED: KumoData = {
     waGroup: "https://chat.whatsapp.com/ED4dZWV2neJJHOkGQ2NE2a?s=cl&p=a&iam=2",
     tgGroup: "https://t.me/+ybQDNsosCZ8wNWU9",
     bot: "https://t.me/beast_store_id_bot",
-    fb: "", ig: "", waAdmin: "6281533278757", bootText: "Kumo Collective ☁️",
+    fb: "", ig: "", waAdmin: "6285196874677", bootText: "Kumo Collective ☁️",
     wallpaper: "/assets/banner/wallpaper-kumo-portrait.jpg",
     storeName: "Kumo Collective", hours: "08.00–23.00",
   },
