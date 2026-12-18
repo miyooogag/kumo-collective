@@ -423,7 +423,7 @@ function AppScreen(props: any) {
         </div>
         <h4 className="mt-4 font-extrabold text-[#7b2d8b]">🧺 Semua Kategori</h4>
         <div className="mt-2 grid gap-2">
-          {[...new Set(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
+          {[...new Set<string>(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
             const first = data.products.find((x: Product) => x.active && x.name === name);
             const count = data.products.filter((x: Product) => x.active && x.name === name).length;
             const min = Math.min(...data.products.filter((x: Product) => x.active && x.name === name).map((x: Product) => x.price));
@@ -437,7 +437,7 @@ function AppScreen(props: any) {
         </div>
       </>}
       {storeTab === "Koleksi APK" && <div className="grid gap-2">
-        {[...new Set(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
+        {[...new Set<string>(data.products.filter((p: Product) => p.active).map((p: Product) => p.name))].map((name: string) => {
           const first = data.products.find((x: Product) => x.active && x.name === name);
           const count = data.products.filter((x: Product) => x.active && x.name === name).length;
           const min = Math.min(...data.products.filter((x: Product) => x.active && x.name === name).map((x: Product) => x.price));
