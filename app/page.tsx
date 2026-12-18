@@ -381,7 +381,7 @@ function AppScreen(props: any) {
       ["12 Diamonds", 4900],
       ["14 Diamonds", 5500],
       ["18 Diamonds", 7000],
-      ["19 Diamonds", 7100],
+      ["19 Diamonds", 6900],
       ["28 Diamonds", 9500],
       ["36 Diamonds", 13000],
       ["44 Diamonds", 14000],
@@ -393,9 +393,9 @@ function AppScreen(props: any) {
       ["568 Diamonds", 164000],
       ["966 Diamonds", 280500],
       ["2010 Diamonds", 547500],
-      ["Weekly Diamond Pass (WDP)", 547600],
-      ["Weekly Elite Bundle", 547700],
-      ["Monthly Elite Bundle", 547800],
+      ["Weekly Diamond Pass (WDP)", 32500],
+      ["Weekly Elite Bundle", 18500],
+      ["Monthly Elite Bundle", 92000],
     ];
     return <div className="p-4">
       <div className="flex items-center gap-3 rounded-[1.8rem] bg-white p-3 shadow-sm">
