@@ -348,11 +348,11 @@ function AppScreen(props: any) {
   if (app.type === "game") {
     const isFF = app.id === "freefire";
     const packs: [string, number | null][] = isFF ? [
-      ["5 Diamonds", 1500], ["12 Diamonds", 2500], ["25 Diamonds", 4900], ["50 Diamonds", 6900],
-      ["53 Diamonds", 7900], ["64 Diamonds", 9900], ["70 Diamonds", 9900], ["100 Diamonds", 13900],
-      ["127 Diamonds", 18900], ["140 Diamonds", 19900], ["210 Diamonds", 29900], ["323 Diamonds", 46900],
-      ["350 Diamonds", 49900], ["355 Diamonds", 49900], ["510 Diamonds", 71900], ["645 Diamonds", 89900],
-      ["655 Diamonds", 91900], ["720 Diamonds", 97900], ["1075 Diamonds", 144900], ["1080 Diamonds", 145900],
+      ["5 Diamonds", 1500], ["12 Diamonds", 2500], ["25 Diamonds", 4500], ["50 Diamonds", 6500],
+      ["53 Diamonds", 7500], ["64 Diamonds", 9500], ["70 Diamonds", 9500], ["100 Diamonds", 12900],
+      ["127 Diamonds", 17900], ["140 Diamonds", 18900], ["210 Diamonds", 27900], ["323 Diamonds", 43900],
+      ["350 Diamonds", 46900], ["355 Diamonds", 46900], ["510 Diamonds", 67900], ["645 Diamonds", 84900],
+      ["655 Diamonds", 86900], ["720 Diamonds", 92900], ["1075 Diamonds", 134900], ["1080 Diamonds", 135900],
     ] : [
       ["3 Diamonds", 2500],
       ["5 Diamonds", 2500],
