@@ -3,10 +3,10 @@
 * { box-sizing: border-box; }
 body { font-family: 'Baloo 2', system-ui, sans-serif; color: #4a2b5c; }
 .checker {
-  background-color: #ffeef7;
+  background-color: #e9ddff;
   background-image:
-    linear-gradient(45deg, #ffd9ec 25%, transparent 25%, transparent 75%, #ffd9ec 75%),
-    linear-gradient(45deg, #ffd9ec 25%, #fff5fa 25%, #fff5fa 75%, #ffd9ec 75%);
+    linear-gradient(45deg, #cdb4f6 25%, transparent 25%, transparent 75%, #cdb4f6 75%),
+    linear-gradient(45deg, #cdb4f6 25%, #f3eaff 25%, #f3eaff 75%, #cdb4f6 75%);
   background-size: 44px 44px; background-position: 0 0, 22px 22px;
 }
 .cake {
