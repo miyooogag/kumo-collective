@@ -133,39 +133,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Katalog */}
-            <div className="cake rounded-[1.6rem] border-4 border-white p-4 shadow-inner">
-              <h2 className="mb-2 w-fit rounded-full bg-white/85 px-3 py-1 text-lg font-extrabold text-[#c9184a] shadow">🍓 Katalog APK</h2>
-              <div className="mb-2 flex flex-wrap gap-2">
-                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="🔍 Cari APK…" className="min-w-40 flex-1 rounded-full border-2 border-[#ffb3c6] bg-white/95 px-4 py-2 font-bold" />
-                <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded-full border-2 border-[#ffb3c6] bg-white px-3 py-2 font-bold">
-                  <option value="populer">Terlaris</option><option value="murah">Termurah</option><option value="mahal">Termahal</option><option value="terbaru">Terbaru</option>
-                </select>
-                <label className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-2 text-sm font-bold">Maks {rp(maxPrice)}
-                  <input type="range" min={50} max={20000} step={50} value={Math.min(maxPrice, 20000)} onChange={(e) => setMaxPrice(+e.target.value)} className="w-20 accent-[#ff477e]" />
-                </label>
-              </div>
-              <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto pb-1">
-                {CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`whitespace-nowrap rounded-full px-3 py-1 text-sm font-extrabold shadow ${cat === c ? "bg-[#ff477e] text-white" : "bg-white/90 text-[#a4133c]"}`}>{c}</button>)}
-              </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {[...new Set<string>(catalog.map((p) => p.name))].map((name) => {
-                  const items = catalog.filter((p) => p.name === name);
-                  const first = items[0];
-                  const min = Math.min(...items.map((p) => p.price));
-                  return (
-                  <article key={name} className="relative rounded-3xl border-2 border-white bg-white/90 p-3 shadow transition hover:-translate-y-0.5">
-                    {first.label && <span className="absolute left-2 top-2 z-10 rounded-full bg-[#ff477e] px-2 text-[11px] font-extrabold text-white">{first.label}</span>}
-                    <ProductIcon p={first} size={58} />
-                    <h3 className="mt-1 line-clamp-2 min-h-10 font-extrabold leading-tight text-[#590d22]">{name}</h3>
-                    <p className="text-xs font-bold text-gray-500">{items.length} pilihan jenis</p>
-                    <p className="font-extrabold text-[#c9184a]">mulai {rp(min)}</p>
-                    <button onClick={() => setCatalogCat(name)} className="mt-1 w-full rounded-full bg-[#ff477e] py-1.5 text-sm font-extrabold text-white">Lihat Jenisnya ›</button>
-                  </article>);
-                })}
-                {!catalog.length && <p className="col-span-full rounded-2xl bg-white/85 p-4 text-center font-bold">Nggak ketemu 🥲 coba kata lain ya.</p>}
-              </div>
-            </div>
             <div className="rotate-[-1deg] rounded-xl bg-[#fff3b0] p-3 font-bold shadow">
               📝 Catatan: tanya stok dulu ya ♡ Bayar DANA manual, pesanan diproses jam {data.settings.hours} WIB.
               <span className="ml-2"><a className="underline" href={data.settings.tgGroup} target="_blank">Grup Telegram</a> • <a className="underline" href={data.settings.waGroup} target="_blank">Grup WhatsApp</a> • <a className="underline" href={data.settings.bot} target="_blank">Bot Order</a></span>
