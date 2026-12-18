@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KumoData, Pack, PhoneApp, Product, SEED, rp } from "@/lib/store";
 
-const KEY = "kumo-collective-v14";
+const KEY = "kumo-collective-v15";
 type PhoneState = "off" | "boot" | "lock" | "home" | "app" | "loading";
 interface CartItem { productId: string; qty: number; }
 
@@ -345,6 +345,42 @@ function AppScreen(props: any) {
   const [catOpen, setCatOpen] = useState<string | null>(null);
   const op = opManual || operator;
 
+  if (app.type === "game") {
+    const isFF = app.id === "freefire";
+    const packs: [string, number | null][] = isFF ? [
+      ["5 Diamonds", 1500], ["12 Diamonds", 2500], ["25 Diamonds", 4900], ["50 Diamonds", 6900],
+      ["53 Diamonds", 7900], ["64 Diamonds", 9900], ["70 Diamonds", 9900], ["100 Diamonds", 13900],
+      ["127 Diamonds", 18900], ["140 Diamonds", 19900], ["210 Diamonds", 29900], ["323 Diamonds", 46900],
+      ["350 Diamonds", 49900], ["355 Diamonds", 49900], ["510 Diamonds", 71900], ["645 Diamonds", 89900],
+      ["655 Diamonds", 91900], ["720 Diamonds", 97900], ["1075 Diamonds", 144900], ["1080 Diamonds", 145900],
+    ] : [
+      ["5 Diamonds", null], ["12 Diamonds", null], ["28 Diamonds", null], ["44 Diamonds", null],
+      ["59 Diamonds", null], ["85 Diamonds", null], ["170 Diamonds", null], ["240 Diamonds", null],
+      ["296 Diamonds", null], ["408 Diamonds", null], ["568 Diamonds", null], ["875 Diamonds", null],
+      ["2010 Diamonds", null], ["Weekly Diamond Pass", null],
+    ];
+    return <div className="p-4">
+      <div className="flex items-center gap-3 rounded-[1.8rem] bg-white p-3 shadow-sm">
+        <img src={app.iconImage} alt={app.name} className="h-16 w-16 rounded-[28%] border-2 border-white object-cover shadow" />
+        <div><h4 className="text-lg font-extrabold leading-tight text-[#590d22]">Top Up {app.name}</h4>
+        <p className="text-xs font-bold text-gray-500">Diamond masuk ke ID kamu ♡</p></div>
+      </div>
+      <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder={isFF ? "ID Free Fire kamu" : "ID + Server ML kamu (cth: 12345678 (1234))"}
+        className="mt-3 w-full rounded-full border-2 border-[#ffd6e8] bg-white px-4 py-2.5 font-bold" />
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {packs.map(([label, price]) => (
+          <button key={label} onClick={() => setPack({ id: label, label, price, active: true })}
+            className={`rounded-3xl border-2 p-3 text-left shadow-sm ${pack?.label === label ? "border-[#ff477e] bg-[#ffe5ec]" : "border-white bg-white"}`}>
+            <span className="block font-extrabold text-[#590d22]">💎 {label}</span>
+            <span className="font-extrabold text-[#c9184a]">{rp(price)}</span>
+          </button>
+        ))}
+      </div>
+      <a href={waLink(data, `Halo kak, mau top up ${app.name} ya ♡\nPaket: ${pack?.label || "-"}\nHarga: ${rp(pack?.price)}\nID: ${username || "-"}`)} target="_blank"
+        className="mt-3 block rounded-full bg-[#25d366] py-3 text-center font-extrabold text-white shadow">Order via WhatsApp</a>
+      <p className="mt-2 text-center text-xs font-bold text-gray-400">Pastikan ID-nya benar ya, diamond yang sudah masuk tidak bisa ditarik.</p>
+    </div>;
+  }
   if (app.type === "reseller") return <div className="p-4">
     <div className="relative overflow-hidden rounded-[1.8rem] shadow">
       <img src="/assets/banner/banner-kumo-collective.webp" alt="Kumo Collective" className="w-full object-cover" />
